@@ -79,6 +79,33 @@ class App extends React.Component {
 
           <hr />
 
+          <h4>Ready to pick a winner?</h4>
+          <button
+            type="button"
+            onClick={async () => {
+              const accounts = await web3.eth.getAccounts();
+
+              this.setState({ message: "Waiting on transaction success..." });
+
+              try {
+                await lottery.methods.pickWinner().send({
+                  from: accounts[0],
+                });
+            
+                await this.fetchContractData();
+            
+                this.setState({ message: "A winner has been picked!" });
+              }
+              catch (err) {
+                this.setState({ message: "Transaction failed: " + err.message });
+              }
+            }}
+          >
+            Pick a winner!
+          </button>
+
+          <hr />
+
           <h1>{this.state.message}</h1>
         </header>
       </div>
